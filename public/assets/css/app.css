@@ -67,7 +67,7 @@
  .dark-admin td:nth-child(2){grid-column:2;grid-row:1;font-weight:700;color:white}
  .dark-admin td:nth-child(3){font-size:13px;color:#a9bed8}
  .dark-admin td:nth-child(5){border-top:1px solid #304663;padding-top:8px;line-height:1.5}
- .dark-admin td:nth-child(5)::before{content:"Categorías";display:block;color:#a2b9d5;font-size:12px}
+ .dark-admin td:nth-child(5)::before{content:"Detalle de la práctica";display:block;color:#a2b9d5;font-size:12px}
  .dark-admin td:last-child{padding-block:5px}
 }
 
@@ -164,3 +164,7 @@
  .birth-selects select{padding:0 2px}
  .waiter .form-actions button{padding-inline:8px}
 }
+
+.demo-hash{max-width:30em;color:#bccce1}
+.demo-hash code{display:block;margin-top:5px;color:#8eeac6;white-space:normal;overflow-wrap:anywhere;font-size:13px;user-select:all}
+.practice-example .example-line{min-width:0;overflow-wrap:anywhere}
