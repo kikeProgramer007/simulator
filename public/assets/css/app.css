@@ -70,3 +70,13 @@
  .dark-admin td:nth-child(5)::before{content:"Categorías";display:block;color:#a2b9d5;font-size:12px}
  .dark-admin td:last-child{padding-block:5px}
 }
+
+.site-qr{margin:auto;align-self:center;text-align:center;padding:24px 0 0;max-width:100%}
+.site-qr canvas{display:block;width:205px;max-width:100%;height:auto;margin:auto;border-radius:14px}
+.site-qr figcaption{margin-top:10px;background:#071526e6;color:white;border-radius:12px;padding:10px 16px;font:600 14px/1.5 system-ui;overflow-wrap:anywhere}
+.site-qr a{color:#add5ff}
+.site-qr+.face-story{margin-top:24px}
+@media(max-width:760px){
+ .site-qr canvas{width:164px}
+ .site-qr+.face-story{display:none}
+}
