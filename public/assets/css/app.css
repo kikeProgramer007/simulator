@@ -134,3 +134,33 @@
 .face-page .back-home{border-color:var(--practice-color);color:var(--practice-color)}
 .face-page .face-logo,.face-page .fake-brand h2{overflow-wrap:anywhere}
 .face-page .fake-brand p{font-size:14px;color:#475873}
+
+.forms-page{background:#f0ebf8;padding:12px 12px 72px}
+.waiter{max-width:640px;font:16px/1.5 Arial,sans-serif;color:#202124}
+.waiter .form-head,.waiter .form-question{border:1px solid #dadce0;border-radius:9px;background:white}
+.waiter .form-head{border-top:10px solid #673ab7;padding:23px 24px 0}
+.waiter .job-tag{color:#673ab7;font-size:13px;font-weight:700}
+.waiter h1{font:400 clamp(26px,5vw,32px)/1.2 Arial,sans-serif;margin:10px 0}
+.waiter .form-head p{color:#34363b;font-size:14px;margin:0 0 14px}
+.waiter .form-head .training-note{color:#594776}
+.waiter .fake-account{margin:0 -24px;padding:8px 24px;gap:4px 10px}
+.waiter .form-question{display:block;margin:12px 0 0;padding:24px;min-width:0}
+.waiter .form-field>span,.waiter h2{font:400 16px/1.45 Arial,sans-serif;color:#202124;margin:0 0 18px}
+.waiter input[data-category]{width:min(100%,296px);padding:8px 0;min-height:42px;font:16px Arial,sans-serif}
+.waiter input::placeholder{color:#70757a}
+.waiter input:focus{border-color:#673ab7}
+.birth-selects{display:grid;grid-template-columns:1fr 1.65fr 1.2fr;gap:10px;max-width:410px}
+.birth-selects select{width:100%;min-width:0;height:48px;background:white;color:#383943;border:1px solid #dadce0;border-radius:6px;padding:0 8px;font-size:16px}
+.birth-selects select:focus{outline:2px solid #673ab7}
+.waiter .form-actions{justify-content:space-between;gap:6px}
+.waiter .form-actions button{font:500 14px Arial,sans-serif;background:#673ab7;border-radius:5px;min-height:44px}
+.waiter .form-actions .clear{background:transparent;color:#673ab7;padding-inline:4px}
+.waiter .form-result,.waiter .back-home{font-size:14px}
+@media(max-width:480px){
+ .waiter .form-question{padding:20px 15px}
+ .waiter .form-head{padding:20px 16px 0}
+ .waiter .fake-account{margin:0 -16px;padding:10px 16px}
+ .birth-selects{gap:5px;grid-template-columns:minmax(54px,1fr) minmax(109px,2fr) minmax(72px,1.3fr)}
+ .birth-selects select{padding:0 2px}
+ .waiter .form-actions button{padding-inline:8px}
+}

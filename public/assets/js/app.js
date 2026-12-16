@@ -1,4 +1,59 @@
-document.addEventListener('DOMContentLoaded',()=>{const required=document.querySelector('#consentCheck'),continueButton=document.querySelector('#continueButton');if(required&&continueButton){const update=()=>continueButton.disabled=!required.checked;required.addEventListener('change',update);update()}document.querySelectorAll('[data-terms]').forEach(button=>button.addEventListener('click',()=>{const modal=document.querySelector('#termsModal');if(modal&&window.bootstrap)new bootstrap.Modal(modal).show()}));const clearForm=document.querySelector('#clearForm');if(clearForm)clearForm.addEventListener('click',()=>{document.querySelectorAll('#practiceForm [data-category]').forEach(input=>input.value='');const result=document.querySelector('#formResult');result.hidden=true});const formSubmit=document.querySelector('#submitPracticeForm');if(formSubmit)formSubmit.addEventListener('click',async()=>{const inputs=[...document.querySelectorAll('#practiceForm [data-category]')],categories=inputs.filter(input=>input.value.trim()!=='').map(input=>input.dataset.category);inputs.forEach(input=>input.value='');const result=document.querySelector('#formResult');result.hidden=false;if(!categories.length){result.textContent='Completa al menos un campo de ejemplo para simular el envío.';return}formSubmit.disabled=true;try{const body=new URLSearchParams({csrf:document.querySelector('#formCsrf').value});categories.forEach(category=>body.append('categories[]',category));const response=await fetch('api/participation.php?activity=forms',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body,credentials:'same-origin'});result.textContent=response.ok?'Envío simulado. Se registraron las categorías completadas y los valores se borraron sin transmitirse.':'No se pudo registrar la simulación. Los valores se borraron de todos modos.'}catch{result.textContent='No se pudo completar el registro. Los valores se borraron de todos modos.'}finally{formSubmit.disabled=false}});
+document.addEventListener('DOMContentLoaded',()=>{const required=document.querySelector('#consentCheck'),continueButton=document.querySelector('#continueButton');if(required&&continueButton){const update=()=>continueButton.disabled=!required.checked;required.addEventListener('change',update);update()}document.querySelectorAll('[data-terms]').forEach(button=>button.addEventListener('click',()=>{const modal=document.querySelector('#termsModal');if(modal&&window.bootstrap)new bootstrap.Modal(modal).show()}));
+const form = document.getElementById('practiceForm');
+if (form) {
+  const result = document.getElementById('formResult');
+  const submit = document.getElementById('submitPracticeForm');
+  const parts = [...form.querySelectorAll('.birth-selects select')];
+  const [day, month, year] = parts;
+  function updateDays() {
+    const limit = month.value ? new Date(Number(year.value || 2000), Number(month.value), 0).getDate() : 31;
+    if (+day.value > limit) day.value = '';
+    for (const option of day.options) option.disabled = +option.value > limit;
+    parts.forEach(part => part.setCustomValidity(''));
+  }
+  parts.forEach(part => part.addEventListener('change', updateDays));
+  form.addEventListener('reset', () => {
+    result.hidden = true;
+    queueMicrotask(updateDays);
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    const categories = [...form.querySelectorAll('[data-category]')]
+      .filter(input => input.value.trim()).map(input => input.dataset.category);
+    if (parts.some(part => part.value)) {
+      updateDays();
+      const missing = parts.find(part => !part.value);
+      const date = [year.value, month.value.padStart(2,'0'), day.value.padStart(2,'0')].join('-');
+      if (missing || date > form.dataset.today) {
+        const field = missing || year;
+        field.setCustomValidity(missing ? 'Completa la fecha de nacimiento.' : 'Elige una fecha que no sea futura.');
+        field.reportValidity();
+        return;
+      }
+      categories.push('birthdate');
+    }
+    if (!categories.length) {
+      result.hidden = false;
+      result.textContent = 'Completa al menos un campo de ejemplo.';
+      return;
+    }
+    const body = new URLSearchParams({csrf: document.getElementById('formCsrf').value});
+    categories.forEach(key => body.append('categories[]', key));
+    form.reset();
+    submit.disabled = true;
+    try {
+      const response = await fetch('api/participation.php?activity=forms', {method:'POST',body});
+      if (!response.ok) throw new Error();
+      result.textContent = 'Envío simulado. Se borraron las respuestas y solo se enviaron las categorías.';
+    } catch {
+      result.textContent = 'No se pudo confirmar el registro. Las respuestas se borraron.';
+    } finally {
+      result.hidden = false;
+      submit.disabled = false;
+    }
+  });
+}
 const practiceSubmit = document.querySelector('#practiceSubmit');
 if (practiceSubmit) practiceSubmit.addEventListener('click', async () => {
   const message = document.querySelector('#practiceMessage');

@@ -1,10 +1,17 @@
 <?php
-require_once dirname(__DIR__) . '/includes/bootstrap.php'; require_consent();
-$fields=['name'=>'Nombre completo','email'=>'Correo electrónico','phone'=>'Número de celular','ci'=>'Carnet de identidad','birthdate'=>'Fecha de nacimiento','address'=>'Dirección'];
-$examples=['name'=>'Ejemplo: María Fernanda Rojas','email'=>'Ejemplo: maria@ejemplo.test','phone'=>'Ejemplo: +591 700 12345','ci'=>'Ejemplo: 6543210 LP','birthdate'=>'Ejemplo: 14/08/1998','address'=>'Ejemplo: Av. Central 123, La Paz'];
-public_page_start('Formulario de Postulación - Diseñador Gráfico','forms-page');
+require_once dirname(__DIR__) . '/includes/bootstrap.php';
+require_consent();
+$fields = ['name'=>'Nombre completo','email'=>'Correo electrónico','phone'=>'Número de celular',
+           'ci'=>'Carnet de identidad','birthdate'=>'Fecha de nacimiento','address'=>'Dirección'];
+$months = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+public_page_start('Postulación para camarero | Práctica', 'forms-page');
 ?>
-<main class="forms-shell"><header class="form-head"><span class="text-uppercase fw-bold small text-secondary"><i class="bi bi-palette-fill"></i> convocatoria creativa</span><h1>Formulario de Postulación - Diseñador Gráfico</h1><p>Postúlate para unirte a nuestro equipo creativo.</p>
+<main class="forms-shell waiter">
+<header class="form-head">
+  <span class="job-tag">Restaurante · Atención en sala</span>
+  <h1>Postulación para camarero</h1>
+  <p>Buscamos una persona para recibir a los clientes, tomar pedidos y servir las mesas de nuestro restaurante.</p>
+  <p class="training-note"><strong>Práctica educativa.</strong> Usa datos inventados. Solo se registran las categorías que completes.</p>
 <div class="fake-account" style="flex-wrap:wrap;font-size:14px">
   <span class="fake-avatar" aria-hidden="true" id="profileInitial">T</span>
   <strong id="profileEmail" aria-live="polite">tucorreo@gmail.bo</strong>
@@ -32,5 +39,42 @@ public_page_start('Formulario de Postulación - Diseñador Gráfico','forms-page
     document.getElementById('profileInitial').textContent = picker.returnValue[0].toUpperCase();
   });
 </script>
-</header><form id="practiceForm" autocomplete="off"><input type="hidden" id="formCsrf" value="<?= h(csrf_token()) ?>"><section class="form-question"><h2>Completa el perfil ficticio</h2><p>Usa únicamente datos inventados. Estos campos no se envían al servidor.</p><?php foreach($fields as $key=>$label): ?><label class="form-field"><span><b><?= h($label) ?><?= $key==='ci'?' <em>(opcional)</em>':'' ?></b></span><input type="<?= $key==='email'?'email':($key==='birthdate'?'text':'text') ?>" data-category="<?= h($key) ?>" placeholder="<?= h($examples[$key]) ?>" autocomplete="off" <?= $key==='birthdate'?'inputmode="numeric"':'' ?>></label><?php endforeach; ?><div id="formResult" class="form-result" role="status" aria-live="polite" hidden></div></section><div class="form-actions"><button type="button" id="submitPracticeForm"><i class="bi bi-send"></i> Simular envío</button><button type="button" id="clearForm" class="clear"><i class="bi bi-arrow-counterclockwise"></i> Borrar campos</button><a href="index.php" class="back-home ms-auto">Volver al inicio</a></div></form></main>
+</header>
+<form id="practiceForm" autocomplete="off" data-today="<?= date('Y-m-d') ?>">
+  <input type="hidden" id="formCsrf" value="<?= h(csrf_token()) ?>">
+  <?php foreach ($fields as $key=>$label): ?>
+    <?php if ($key === 'birthdate'): ?>
+      <section class="form-question" role="group" aria-labelledby="dateTitle">
+        <h2 id="dateTitle"><?= h($label) ?></h2>
+        <div class="birth-selects">
+          <select id="birthDay" aria-label="Día">
+            <option value="">Día</option>
+            <?php foreach (range(1,31) as $day): ?><option><?= $day ?></option><?php endforeach; ?>
+          </select>
+          <select id="birthMonth" aria-label="Mes">
+            <option value="">Mes</option>
+            <?php foreach ($months as $i=>$month): ?><option value="<?= $i+1 ?>"><?= $month ?></option><?php endforeach; ?>
+          </select>
+          <select id="birthYear" aria-label="Año">
+            <option value="">Año</option>
+            <?php foreach (range((int)date('Y'),1900) as $year): ?><option><?= $year ?></option><?php endforeach; ?>
+          </select>
+        </div>
+      </section>
+    <?php else: ?>
+      <label class="form-question form-field">
+        <span><?= h($label) ?><?= $key==='ci'?' (opcional)':'' ?></span>
+        <input type="<?= ['email'=>'email','phone'=>'tel'][$key] ?? 'text' ?>"
+               data-category="<?= h($key) ?>" placeholder="Tu respuesta" autocomplete="off">
+      </label>
+    <?php endif; ?>
+  <?php endforeach; ?>
+  <div id="formResult" class="form-result" role="status" hidden></div>
+  <div class="form-actions">
+    <button type="submit" id="submitPracticeForm">Simular envío</button>
+    <button type="reset" id="clearForm" class="clear">Borrar formulario</button>
+  </div>
+  <a href="index.php" class="back-home">Volver al inicio</a>
+</form>
+</main>
 <?php public_page_end(); ?>
