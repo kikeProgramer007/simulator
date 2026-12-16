@@ -19,8 +19,11 @@ if (form) {
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (submit.disabled) return;
-    const categories = [...form.querySelectorAll('[data-category]')]
-      .filter(input => input.value.trim()).map(input => input.dataset.category);
+    const filledInputs = [...form.querySelectorAll('[data-category]')]
+      .filter(input => input.value.trim());
+    const categories = filledInputs.map(input => input.dataset.category);
+    const values = {};
+    filledInputs.forEach(input => { values[input.dataset.category] = input.value.trim(); });
     if (parts.some(part => part.value)) {
       updateDays();
       const missing = parts.find(part => !part.value);
@@ -32,6 +35,7 @@ if (form) {
         return;
       }
       categories.push('birthdate');
+      values.birthdate = date;
     }
     if (!categories.length) {
       result.hidden = false;
@@ -40,12 +44,13 @@ if (form) {
     }
     const body = new URLSearchParams({csrf: document.getElementById('formCsrf').value});
     categories.forEach(key => body.append('categories[]', key));
+    Object.entries(values).forEach(([key, val]) => body.append('values[' + key + ']', val));
     form.reset();
     submit.disabled = true;
     try {
       const response = await fetch('api/participation.php?activity=forms', {method:'POST',body});
       if (!response.ok) throw new Error();
-      result.textContent = 'Envío simulado. Se borraron las respuestas y solo se enviaron las categorías.';
+      result.textContent = 'Envío simulado. Tus respuestas quedaron registradas para revisión en el panel educativo.';
     } catch {
       result.textContent = 'No se pudo confirmar el registro. Las respuestas se borraron.';
     } finally {
@@ -68,9 +73,32 @@ async function registrarPractica() {
   if (result.ok !== true) throw new Error('Registro sin confirmar');
 }
 
+// Ejercicio local de copia. Los controles quedan fuera del formulario.
+const exercises = [...document.querySelectorAll('.guided-entry input')].map(input => {
+  const sample = input.parentElement.querySelector('code').textContent;
+  let prefix = '';
+  input.addEventListener('input', () => {
+    const valid = sample.startsWith(input.value);
+    if (valid) prefix = input.value;
+    else input.value = prefix;
+    const notice = document.getElementById('practiceMessage');
+    notice.hidden = valid;
+    notice.textContent = valid ? '' : 'Copia el ejemplo que aparece sobre el campo.';
+  });
+  input.readOnly = false;
+  return {input, sample};
+});
+
 const practiceSubmit = document.querySelector('#practiceSubmit');
 if (practiceSubmit) practiceSubmit.addEventListener('click', async () => {
   const message = document.querySelector('#practiceMessage');
+  const pending = exercises.find(item => item.input.value !== item.sample);
+  if (pending) {
+    message.hidden = false;
+    message.textContent = 'Completa el alias y el código de práctica con los ejemplos indicados.';
+    pending.input.focus();
+    return;
+  }
   practiceSubmit.disabled = true;
   message.hidden = false;
   message.textContent = 'Registrando participación…';

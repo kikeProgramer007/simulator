@@ -30,8 +30,8 @@ Antes de publicar el sitio, genera una contraseña nueva y su hash en un entorno
 ## Privacidad y operación
 
 - La sesión de navegador conserva consentimiento y un identificador aleatorio temporal. El JSON de participantes guarda este identificador junto a la primera y última actividad, sin IP, agente de usuario ni otros datos del dispositivo.
-- `actividades.json` solo recibe `face` o `forms`, categorías con nombres de campo permitidos, hora local y estado. No guarda los valores escritos, contraseña ni credenciales.
-- En la práctica social se muestran ejemplos de solo lectura. En el formulario laboral, los campos editables se procesan solo en el navegador. Al simular se vacían y se envían exclusivamente el token CSRF, la actividad y los nombres de las categorías completadas. Los valores escritos no se transmiten ni almacenan.
+- `actividades.json` recibe `face` o `forms`, categorías con nombres de campo permitidos, hora local y estado. En el formulario laboral también guarda las respuestas escritas (nombre, correo, celular, carnet, fecha de nacimiento y dirección) para revisarlas en el panel educativo. Por eso la pantalla pide usar datos inventados; usa Limpiar registros al terminar la capacitación.
+- En la práctica social se muestran ejemplos de solo lectura. En el formulario laboral, al simular el envío se transmiten el token CSRF, la actividad, las categorías completadas y las respuestas escritas, que quedan registradas y visibles en el panel administrativo para la revisión educativa. La pantalla advierte a los participantes que sus respuestas se registran y pide no escribir información real.
 - El acceso administrativo y sus endpoints requieren sesión PHP y aceptación previa de términos. Las operaciones de panel también requieren token CSRF.
 - El endpoint público `api/reveal_state.php` divulga únicamente si se activó la revelación para que los celulares consulten el estado. Los otros datos permanecen protegidos.
 - Los archivos pueden eliminarse al terminar la capacitación. El botón Limpiar registros elimina actividades y participantes, y reinicia el estado de revelación.

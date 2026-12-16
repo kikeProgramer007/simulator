@@ -39,13 +39,23 @@ function practice_hash(): string
 
 if ($activity === 'forms' && !empty($_SESSION['already_submitted'][$activity])) { header('Location: ../revelacion.php?submitted=1'); exit; }
 $categories = [];
+$formValues = [];
 if ($activity === 'forms') {
     $valid = ['name','email','phone','ci','birthdate','address'];
     $pending = $_POST['categories'] ?? [];
     $categories = is_array($pending) ? array_values(array_unique(array_intersect($valid, array_map('strval', $pending)))) : [];
+    $incoming = $_POST['values'] ?? [];
+    if (is_array($incoming)) {
+        foreach ($valid as $field) {
+            $value = $incoming[$field] ?? '';
+            if (is_string($value) && trim($value) !== '') {
+                $formValues[$field] = mb_substr(trim($value), 0, 300);
+            }
+        }
+    }
 }
 $now = date('Y-m-d H:i:s');
-$sessionId = (string)($_SESSION['participant'] ?? bin2hex(random_bytes(8)));
+$sessionId = (string)($_SESSION['participant'] ??= bin2hex(random_bytes(8)));
 $record = static function(string $file, callable $mutator): bool {
     $path = SIMULATOR_STORAGE . '/' . basename($file);
     $handle = fopen($path, 'c+');
@@ -55,18 +65,15 @@ $record = static function(string $file, callable $mutator): bool {
     $ok = fwrite($handle, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE)) !== false;
     fflush($handle); flock($handle, LOCK_UN); fclose($handle); @chmod($path,0600); return $ok;
 };
-$event=['activity'=>$activity,'categories'=>$categories,'at'=>$now,'status'=>'Completada'];
+$event=['activity'=>$activity,'categories'=>$categories,'at'=>$now,'status'=>'Completada','ip'=>mask_ip(client_ip())];
+if ($activity === 'forms') { $event['form'] = $formValues; }
 if ($activity === 'face') {
     $event['demoAlias'] = practice_alias();
     // Calculamos antes del bloqueo de escritura para no detener a otros participantes.
     $event['demoHash'] = $_SESSION['practice_hash'] ??= practice_hash();
 }
 if (!$record('actividades.json', static function(array $data) use ($event) {
-    if (isset($event['demoAlias'])) {
-        foreach ($data as $previous) {
-            if (($previous['demoAlias'] ?? null) === $event['demoAlias']) return $data;
-        }
-    }
+    // Cada envío cuenta como intento. El participante se cuenta aparte.
     $data[] = $event;
     return $data;
 })) { http_response_code(500); echo json_encode(['ok'=>false]); exit; }
@@ -75,6 +82,10 @@ $record('participantes.json', static function(array $data) use ($sessionId,$now)
     unset($participant); $data[]=['session'=>$sessionId,'first_at'=>$now,'last_at'=>$now]; return $data;
 });
 if ($activity === 'face') {
+    // Solo para esta sesión en el servidor de desarrollo de loopback.
+    if (($local = local_admin_device()) !== null) {
+        $_SESSION['local_attempts'][hash('sha256', serialize($event))] = $local;
+    }
     echo json_encode(['ok'=>true]);
     exit;
 }

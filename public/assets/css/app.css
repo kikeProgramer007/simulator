@@ -168,3 +168,73 @@
 .demo-hash{max-width:30em;color:#bccce1}
 .demo-hash code{display:block;margin-top:5px;color:#8eeac6;white-space:normal;overflow-wrap:anywhere;font-size:13px;user-select:all}
 .practice-example .example-line{min-width:0;overflow-wrap:anywhere}
+
+.guided-entry label{display:grid;gap:5px;font-size:14px;font-weight:600}
+.guided-entry code{color:#39587c;font-size:16px;user-select:all}
+.guided-entry input{width:100%;min-width:0;padding:13px;border:1px solid #b8c7da;border-radius:12px;background:white;font-size:16px}
+.guided-entry input:focus{outline:2px solid var(--practice-color);outline-offset:1px}
+
+@media(min-width:961px){
+ .activity-panel table{min-width:1150px}
+ .activity-panel .demo-hash{max-width:17em}
+ .activity-panel .device-field{white-space:nowrap}
+}
+@media(max-width:960px){
+ #activityRows .device-field{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+ #activityRows .device-field::before{content:attr(data-label);color:#a2b9d5;font-size:13px}
+}
+/* Panel simplificado y cómodo en celular */
+.metric-grid.metric-single{grid-template-columns:minmax(0,1fr)}
+.metric-single .metric-card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-direction:row}
+.metric-single .metric-card span{display:flex;align-items:center;gap:10px;font-size:16px;color:#dbe7f6}
+.metric-single .metric-card i{display:inline;margin:0;font-size:26px}
+.metric-single .metric-card b{margin:0;font-size:38px}
+.visit-summary dl{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dashboard-title>div:last-child{flex-wrap:wrap}
+@media(max-width:960px){
+ .dashboard-title>div:last-child{grid-template-columns:minmax(0,1fr)!important}
+ .dashboard-title p{font-size:13px}
+ .metric-single .metric-card{grid-column:auto;padding:14px 16px}
+ .metric-single .metric-card b{font-size:34px}
+ .visit-summary{padding:14px 12px}
+ .visit-summary dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+ .visit-summary dl div{padding-left:8px}
+ .visit-summary dt{font-size:13px}
+ .visit-summary dd{font-size:22px}
+ .visit-charts{gap:10px;margin:14px 0 10px}
+ .visit-charts section{padding:12px}
+ .tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;position:sticky;top:0;z-index:5;background:#09111e;padding-top:8px;margin-top:14px}
+ .dark-admin .tab-button{border-radius:10px 10px 0 0;font-size:15px;font-weight:600;padding:10px 6px}
+ .activity-panel{border-radius:0 0 12px 12px}
+ .activity-head{padding:12px}
+ #activityRows td.is-empty,#activityRows td.form-value.is-empty,#activityRows td.device-field.is-empty{display:none}
+ #activityRows td.form-value{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600;color:#f1f6fd}
+ #activityRows td.form-value::before{content:attr(data-label);color:#a2b9d5;font-size:13px;font-weight:400}
+ #activityRows td.form-value:not(.is-empty){border-top:1px solid #263a55;padding-top:7px}
+ #activityRows td.act-cell{color:#8eb8ff;font-weight:600}
+ #activityRows td.status-cell{padding-top:6px}
+ .admin-footer{font-size:12px;flex-direction:column}
+}
+@media(max-width:400px){
+ .dark-admin .dark-btn{font-size:12px}
+ .visit-summary dd{font-size:20px}
+ .visit-charts section>div>div{grid-template-columns:minmax(0,1fr) 70px auto}
+}
+/* Columnas por pestaña */
+.activity-panel.tab-face .col-act,.activity-panel.tab-face .col-form,
+.activity-panel.tab-forms .col-alias,.activity-panel.tab-forms .col-act{display:none!important}
+@media(min-width:961px){.activity-panel.tab-face table,.activity-panel.tab-forms table{min-width:900px}}
+@media(max-width:960px){.activity-panel.tab-forms td:first-child:not(.admin-empty){grid-column:1/-1}}
+/* Bitácora compacta: Dispositivos y Sistemas operativos con el mismo formato */
+.visit-summary dl{grid-template-columns:repeat(3,minmax(0,1fr)) repeat(2,minmax(0,1.6fr))}
+.visit-summary dl .visit-list dd{display:flex;flex-direction:column;gap:2px;font-size:15px;font-weight:600;line-height:1.35;padding-top:4px}
+.visit-item{display:flex;justify-content:space-between;gap:10px;max-width:220px}
+.visit-item strong{font-size:18px;color:#fff}
+@media(max-width:960px){
+ .visit-summary dl{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .visit-summary dl>div{grid-column:span 2}
+ .visit-summary dl>div.visit-list{grid-column:span 3}
+ .visit-summary dl .visit-list dd{font-size:14px}
+ .visit-item{max-width:none}
+}
+.activity-panel.tab-forms .col-dev,.activity-panel.tab-forms .col-detail{display:none!important}

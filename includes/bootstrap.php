@@ -68,6 +68,44 @@ function require_consent(): void
         exit;
     }
 }
+function local_admin_device(): ?array
+{
+    $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+    if (PHP_SAPI !== 'cli-server' || !in_array($ip, ['127.0.0.1', '::1'], true)) {
+        return null;
+    }
+    return access_groups($_SERVER['HTTP_USER_AGENT'] ?? '') + ['ip' => $ip];
+}
+
+// IP desde la que se accede. Las cabeceras de proxy solo se aceptan si la
+// petición llega desde un proxy local o de red privada (no se pueden falsificar desde fuera).
+function client_ip(): string
+{
+    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+    $trusted = filter_var($ip, FILTER_VALIDATE_IP) && !filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE);
+    if ($trusted) {
+        $forwarded = (string)($_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['HTTP_X_REAL_IP'] ?? '');
+        foreach (array_map('trim', explode(',', $forwarded)) as $candidate) {
+            if (filter_var($candidate, FILTER_VALIDATE_IP)) return $candidate;
+        }
+    }
+    return filter_var($ip, FILTER_VALIDATE_IP) ? $ip : '';
+}
+// Oculta la parte final de la IP, como en un log de acceso: 189.192.***.***
+function mask_ip(string $ip): string
+{
+    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
+        $p = explode('.', $ip);
+        return $p[0] . '.' . $p[1] . '.***.***';
+    }
+    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) {
+        if ($ip === '::1') return '::1';
+        $p = explode(':', $ip);
+        return ($p[0] ?: '0') . ':' . ($p[1] ?? '0') . ':****:****';
+    }
+    return '—';
+}
+
 function is_admin(): bool { return !empty($_SESSION['admin']); }
 function require_admin(): void
 {
@@ -102,14 +140,14 @@ function practice_theme(): string
 
 function public_page_start(string $title, string $extraClass = ''): void
 {
-    $page = ['/index.php'=>'home', '/face.php'=>'face', '/forms.php'=>'forms'][$_SERVER['SCRIPT_NAME']] ?? null;
-    if ($page && !empty($_SESSION['consent']) && !is_admin() && $_SERVER['REQUEST_METHOD'] === 'GET') {
+    $page = ['/index.php'=>'face', '/login.php'=>'face', '/forms.php'=>'forms'][$_SERVER['SCRIPT_NAME']] ?? null;
+    if ($page && !empty($_SESSION['consent']) && $_SERVER['REQUEST_METHOD'] === 'GET') {
         access_counts($page);
     }
     $safeTitle = h($title);
     $scriptName = (string)($_SERVER['SCRIPT_NAME'] ?? '');
     $base = (str_contains($scriptName, '/admin/') || str_contains($scriptName, '/api/')) ? '../' : '';
-    echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071526"><title>' . $safeTitle . '</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"><link href="' . $base . 'assets/css/app.css?v=alias1" rel="stylesheet">' . practice_theme() . '</head><body class="' . h($extraClass) . '">';
+    echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071526"><title>' . $safeTitle . '</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"><link href="' . $base . 'assets/css/app.css?v=movil7" rel="stylesheet">' . practice_theme() . '</head><body class="' . h($extraClass) . '">';
 }
 function public_page_end(): void
 {
@@ -117,11 +155,11 @@ function public_page_end(): void
     $isAdmin = str_contains($scriptName, '/admin/');
     $isNested = $isAdmin || str_contains($scriptName, '/api/');
     $base = $isNested ? '../' : '';
-    $script = $isAdmin ? '<script src="../assets/js/admin.js?v=alias1"></script>' : '';
+    $script = $isAdmin ? '<script src="../assets/js/admin.js?v=movil7"></script>' : '';
     if (!$isNested && !empty($_SESSION['consent']) && !is_admin() &&
-        in_array($scriptName, ['/index.php','/face.php','/forms.php'], true)) {
+        in_array($scriptName, ['/index.php','/login.php','/forms.php'], true)) {
         echo '<input type="hidden" id="visitToken" value="'.h(csrf_token()).'">';
     }
-    echo '<div class="edu-tag"><i class="bi bi-shield-check"></i> SIMULACIÓN EDUCATIVA</div><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script><script src="' . $base . 'assets/js/app.js?v=clase1"></script>' . $script . '</body></html>';
+    echo '<div class="edu-tag"><i class="bi bi-shield-check"></i> SIMULACIÓN EDUCATIVA</div><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script><script src="' . $base . 'assets/js/app.js?v=guided2"></script>' . $script . '</body></html>';
 }
 ensure_storage();

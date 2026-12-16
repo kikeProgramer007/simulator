@@ -11,7 +11,7 @@ public_page_start('Postulación para camarero | Práctica', 'forms-page');
   <span class="job-tag">Restaurante · Atención en sala</span>
   <h1>Postulación para camarero</h1>
   <p>Buscamos una persona para recibir a los clientes, tomar pedidos y servir las mesas de nuestro restaurante.</p>
-  <p class="training-note"><strong>Práctica educativa.</strong> Usa datos inventados. Solo se registran las categorías que completes.</p>
+  <p class="training-note"><strong>Práctica educativa.</strong> Usa datos inventados: no escribas información real. Tus respuestas se registran y se muestran en el panel educativo para revisión.</p>
 <div class="fake-account" style="flex-wrap:wrap;font-size:14px">
   <span class="fake-avatar" aria-hidden="true" id="profileInitial">T</span>
   <strong id="profileEmail" aria-live="polite">tucorreo@gmail.bo</strong>

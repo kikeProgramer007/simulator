@@ -5,7 +5,12 @@ if (is_admin()) { header('Location: index.php'); exit; }
 $error='';
 if ($_SERVER['REQUEST_METHOD']==='POST') {
     if (!verify_csrf()) $error='La sesión expiró. Vuelve a intentarlo.';
-    elseif (($_POST['username']??'')===ADMIN_USERNAME && password_verify((string)($_POST['password']??''),ADMIN_PASSWORD_HASH)) { session_regenerate_id(true); $_SESSION['admin']=true; header('Location: index.php'); exit; }
+    elseif (($_POST['username']??'')===ADMIN_USERNAME && password_verify((string)($_POST['password']??''),ADMIN_PASSWORD_HASH)) {
+        session_regenerate_id(true);
+        $_SESSION['admin'] = true;
+        header('Location: index.php');
+        exit;
+    }
     else $error='Usuario o contraseña incorrectos.';
 }
 public_page_start('Acceso administrativo','dark-admin');
