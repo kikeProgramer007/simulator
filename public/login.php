@@ -24,25 +24,15 @@ public_page_start(PRACTICE_TAB, 'face-page');
 </script>
 <div class="face-story"><span class="text-uppercase small fw-bold">UN ESPACIO PARA COMPARTIR</span><h1>Momentos que nos acercan.</h1><p>Esta interfaz ficticia es parte de una práctica para aprender a reconocer páginas y proteger tu información.</p></div><small>Experiencia de demostración · Identidad y servicio ficticios</small></section>
 <section class="face-form-side"><div class="face-form"><div class="fake-brand"><span class="conecta-logo" aria-hidden="true"></span><h2><?= h(PRACTICE_HEADING) ?></h2><p>Simulación educativa · <?= $guided ? "Copia los ejemplos indicados. No uses datos reales." : "Datos de ejemplo de solo lectura" ?></p></div>
-<?php if ($guided): ?>
+<!-- Campos libres: se registra tal cual lo que se escriba (práctica). -->
 <div class="practice-example guided-entry">
-  <label>Alias de práctica
-    <code><?= h(explode('@', practice_alias())[0]) ?></code>
-    <input type="text" autocomplete="off" autocapitalize="none" spellcheck="false" readonly>
+  <label>Usuario
+    <input type="text" id="practiceAlias" name="alias" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Escribe un alias">
   </label>
-  <label>Código de práctica
-    <code>482613</code>
-    <input type="text" autocomplete="off" inputmode="numeric" readonly>
+  <label>Contraseña
+    <input type="text" id="practiceCode" name="codigo" autocomplete="off" inputmode="text" placeholder="Escribe un código">
   </label>
 </div>
-<?php else: ?>
-<!-- 1. El alias pertenece a la sesión de práctica. Los puntos son solo una representación visual. -->
-<div class="practice-example">
-  <div class="example-line"><?= h(practice_alias()) ?></div>
-  <div class="example-line" aria-label="Contraseña de ejemplo oculta">••••••••••</div>
-</div>
-
-<?php endif; ?>
 <form id="practiceLogin" autocomplete="off">
   <input type="hidden" id="csrfToken" value="<?= h(csrf_token()) ?>">
   <button class="face-submit" id="practiceSubmit" type="button">

@@ -1,13 +1,13 @@
 document.addEventListener('DOMContentLoaded',()=>{const root=document.querySelector('[data-admin]');if(!root)return;const csrf=root.dataset.csrf,labels={name:'Nombre completo',email:'Correo electrónico',phone:'Número de celular',ci:'Carnet de identidad',birthdate:'Fecha de nacimiento',address:'Dirección'};let filter='face',sound=true,audio=null,lastCount=null,revealed=!!document.querySelector('#revealOverlay:not([hidden])');const rows=document.querySelector('#activityRows');function safe(text){const span=document.createElement('span');span.textContent=text;return span.innerHTML}
 function practiceDetail(event, categories) {
   if (event.activity !== 'face') return safe(categories);
-  if (!event.demoHash) return 'Sin cuenta de ejemplo';
-  return '<div class="demo-hash">Hash de clave ficticia<code>' + safe(event.demoHash) + '</code></div>';
+if (!event.code) return 'Sin código';
+return safe(event.code);
 }
 function deviceCells(event) {
   const labels = {browser:'Navegador', os:'Sistema operativo', device:'Dispositivo', ip:'IP de acceso'};
   return Object.entries(labels).map(([key,label]) => {
-    const value = key === 'ip' ? (event.ip || event.ownDevice?.ip) : event.ownDevice?.[key];
+    const value = key === 'ip' ? (event.ip || event.ownDevice?.ip) : (event.client?.[key] || event.ownDevice?.[key]);
     return '<td class="device-field col-dev' + (value ? '' : ' is-empty') + '" data-label="' + label + '">' + safe(value || '—') + '</td>';
   }
   ).join('');

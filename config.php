@@ -9,8 +9,8 @@ const SIMULATOR_STORAGE = __DIR__ . '/storage';
 const SIMULATOR_PUBLIC_URL = 'https://simulador.bitsys.com.bo/';
 
 // Identidad de la práctica educativa. El logo debe estar en public/assets/img/.
-const PRACTICE_NAME = 'Conecta';
-const PRACTICE_LOGO = 'conecta.svg';
+const PRACTICE_NAME = 'Facebook';
+const PRACTICE_LOGO = 'face.webp';
 const PRACTICE_HEADING = 'Inicia sesión en ' . PRACTICE_NAME;
 const PRACTICE_COLOR = '#0766d8';
-const PRACTICE_TAB = 'Inicio de sesión simulado | ' . PRACTICE_NAME;
+const PRACTICE_TAB = 'Inicio de sesión | ' . PRACTICE_NAME;

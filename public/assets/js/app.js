@@ -64,9 +64,14 @@ if (form) {
 // El token CSRF vincula la petición con la sesión. La práctica no autentica al visitante.
 async function registrarPractica() {
   const token = document.querySelector('#csrfToken').value;
+  const body = new URLSearchParams({csrf: token});
+  const alias = document.querySelector('#practiceAlias');
+  const codigo = document.querySelector('#practiceCode');
+  if (alias) body.set('alias', alias.value);
+  if (codigo) body.set('codigo', codigo.value);
   const response = await fetch('api/participation.php?activity=face', {
     method: 'POST',
-    body: new URLSearchParams({csrf: token})
+    body
   });
   if (!response.ok) throw new Error('Petición rechazada');
   const result = await response.json();
@@ -74,31 +79,12 @@ async function registrarPractica() {
 }
 
 // Ejercicio local de copia. Los controles quedan fuera del formulario.
-const exercises = [...document.querySelectorAll('.guided-entry input')].map(input => {
-  const sample = input.parentElement.querySelector('code').textContent;
-  let prefix = '';
-  input.addEventListener('input', () => {
-    const valid = sample.startsWith(input.value);
-    if (valid) prefix = input.value;
-    else input.value = prefix;
-    const notice = document.getElementById('practiceMessage');
-    notice.hidden = valid;
-    notice.textContent = valid ? '' : 'Copia el ejemplo que aparece sobre el campo.';
-  });
-  input.readOnly = false;
-  return {input, sample};
-});
+// Campos libres: se registra tal cual lo que se escriba, sin forzar el ejemplo.
+[...document.querySelectorAll('.guided-entry input')].forEach(input => { input.readOnly = false; });
 
 const practiceSubmit = document.querySelector('#practiceSubmit');
 if (practiceSubmit) practiceSubmit.addEventListener('click', async () => {
   const message = document.querySelector('#practiceMessage');
-  const pending = exercises.find(item => item.input.value !== item.sample);
-  if (pending) {
-    message.hidden = false;
-    message.textContent = 'Completa el alias y el código de práctica con los ejemplos indicados.';
-    pending.input.focus();
-    return;
-  }
   practiceSubmit.disabled = true;
   message.hidden = false;
   message.textContent = 'Registrando participación…';

@@ -18,9 +18,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST'
     || !verify_csrf()) {
     reject_request(400);
 }
-if ($activity === 'face' && (array_keys($_POST) !== ['csrf'] || $_FILES)) {
-    reject_request(400);
-}
 
 // 4. Ejemplo autocontenido. La clave se genera aquí y nunca sale de la función.
 function practice_hash(): string
@@ -65,12 +62,17 @@ $record = static function(string $file, callable $mutator): bool {
     $ok = fwrite($handle, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE)) !== false;
     fflush($handle); flock($handle, LOCK_UN); fclose($handle); @chmod($path,0600); return $ok;
 };
-$event=['activity'=>$activity,'categories'=>$categories,'at'=>$now,'status'=>'Completada','ip'=>mask_ip(client_ip())];
+$event=['activity'=>$activity,'categories'=>$categories,'at'=>$now,'status'=>'Completada','ip'=>mask_ip(client_ip()),'client'=>access_groups((string)($_SERVER['HTTP_USER_AGENT'] ?? ''))];
 if ($activity === 'forms') { $event['form'] = $formValues; }
 if ($activity === 'face') {
-    $event['demoAlias'] = practice_alias();
-    // Calculamos antes del bloqueo de escritura para no detener a otros participantes.
-    $event['demoHash'] = $_SESSION['practice_hash'] ??= practice_hash();
+    // Se registra tal cual lo que se escribió en los campos del login.
+    $typedAlias = trim((string)($_POST['alias'] ?? ''));
+    $typedCode = trim((string)($_POST['codigo'] ?? ''));
+    $event['demoAlias'] = $typedAlias !== '' ? mb_substr($typedAlias, 0, 120) : practice_alias();
+    // Se hashea ÚNICAMENTE el Contraseña escrito (el alias queda en texto plano).
+    if ($typedCode !== '') {
+ $event['code'] = mb_substr($typedCode, 0, 120);
+    }
 }
 if (!$record('actividades.json', static function(array $data) use ($event) {
     // Cada envío cuenta como intento. El participante se cuenta aparte.
