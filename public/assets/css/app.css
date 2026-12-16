@@ -73,10 +73,37 @@
 
 .site-qr{margin:auto;align-self:center;text-align:center;padding:24px 0 0;max-width:100%}
 .site-qr canvas{display:block;width:205px;max-width:100%;height:auto;margin:auto;border-radius:14px}
-.site-qr figcaption{margin-top:10px;background:#071526e6;color:white;border-radius:12px;padding:10px 16px;font:600 14px/1.5 system-ui;overflow-wrap:anywhere}
-.site-qr a{color:#add5ff}
+
+
 .site-qr+.face-story{margin-top:24px}
 @media(max-width:760px){
  .site-qr canvas{width:164px}
  .site-qr+.face-story{display:none}
 }
+
+:root{--conecta-logo:url("../img/conecta.svg")}
+.conecta-logo,.branded-qr::after{display:block;background:var(--conecta-logo) center/contain no-repeat}
+.face-logo .conecta-logo{width:32px;height:32px;margin-right:9px}
+.fake-brand .conecta-logo{width:42px;height:42px;margin:auto}
+.branded-qr{display:block;position:relative;width:fit-content;max-width:100%;margin:auto}
+.branded-qr canvas{display:block;max-width:100%;height:auto}
+.branded-qr::after{content:"";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:calc(100% * 7 / 41);aspect-ratio:1;border-radius:50%;background-color:white;background-size:84%;pointer-events:none}
+
+.visit-summary{background:#101c2d;border:1px solid #223149;border-radius:16px;margin-top:16px;padding:16px}
+.visit-summary h2{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:17px;font-weight:700}
+.visit-summary small,.visit-summary p{color:#afc1d8;font-size:13px;margin:0;font-weight:400}
+.visit-summary dl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.visit-summary dl div{border-left:3px solid #70e4b7;padding-left:10px}
+.visit-summary dt{font-size:14px;color:#c2d4e9}
+.visit-summary dd{font-size:24px;margin:0;font-weight:700}
+@media(max-width:640px){.visit-summary dl{grid-template-columns:repeat(2,1fr)}}
+
+.visit-summary dl:nth-of-type(2){grid-template-columns:1fr 2fr}
+.visit-summary dl:nth-of-type(2) div{border-color:#85baff}
+.visit-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.visit-charts section{border:1px solid #2c405d;border-radius:12px;background:#0b1727;padding:14px;color:#bbcee5;font-size:14px}
+.visit-charts h3{font-size:15px;font-weight:700;color:#eef6ff;margin-bottom:12px}
+.visit-charts section>div>div{display:grid;grid-template-columns:minmax(0,1.4fr) 1fr auto;align-items:center;gap:10px;padding:4px 0;overflow-wrap:anywhere}
+.visit-charts progress{width:100%;height:10px;accent-color:#70e4b7}
+.visit-charts strong{min-width:2ch;text-align:right;color:#fff}
+@media(max-width:680px){.visit-charts{grid-template-columns:minmax(0,1fr)}}
