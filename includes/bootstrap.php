@@ -122,6 +122,6 @@ function public_page_end(): void
         in_array($scriptName, ['/index.php','/face.php','/forms.php'], true)) {
         echo '<input type="hidden" id="visitToken" value="'.h(csrf_token()).'">';
     }
-    echo '<div class="edu-tag"><i class="bi bi-shield-check"></i> SIMULACIÓN EDUCATIVA</div><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script><script src="' . $base . 'assets/js/app.js?v=waiter1"></script>' . $script . '</body></html>';
+    echo '<div class="edu-tag"><i class="bi bi-shield-check"></i> SIMULACIÓN EDUCATIVA</div><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script><script src="' . $base . 'assets/js/app.js?v=clase1"></script>' . $script . '</body></html>';
 }
 ensure_storage();

@@ -14,11 +14,21 @@ public_page_start(PRACTICE_TAB, 'face-page');
   window.QrLocal.draw(qr.querySelector('canvas'), qr.querySelector('a').href);
 </script>
 <div class="face-story"><span class="text-uppercase small fw-bold">UN ESPACIO PARA COMPARTIR</span><h1>Momentos que nos acercan.</h1><p>Esta interfaz ficticia es parte de una práctica para aprender a reconocer páginas y proteger tu información.</p></div><small>Experiencia de demostración · Identidad y servicio ficticios</small></section>
-<section class="face-form-side"><div class="face-form"><div class="fake-brand"><span class="conecta-logo" aria-hidden="true"></span><h2><?= h(PRACTICE_HEADING) ?></h2><p>Simulación educativa · Datos de ejemplo de solo lectura</p></div><div class="practice-example">
+<section class="face-form-side"><div class="face-form"><div class="fake-brand"><span class="conecta-logo" aria-hidden="true"></span><h2><?= h(PRACTICE_HEADING) ?></h2><p>Simulación educativa · Datos de ejemplo de solo lectura</p></div>
+<!-- 1. El alias pertenece a la sesión de práctica. Los puntos son solo una representación visual. -->
+<div class="practice-example">
   <div class="example-line"><?= h(practice_alias()) ?></div>
   <div class="example-line" aria-label="Contraseña de ejemplo oculta">••••••••••</div>
 </div>
-<form id="practiceLogin" autocomplete="off"><input type="hidden" id="csrfToken" value="<?= h(csrf_token()) ?>"><button class="face-submit" id="practiceSubmit" type="button">Iniciar sesión <i class="bi bi-arrow-right"></i></button><p id="practiceMessage" class="practice-message" role="status" aria-live="polite" hidden></p></form><details class="mobile-help">
+
+<form id="practiceLogin" autocomplete="off">
+  <input type="hidden" id="csrfToken" value="<?= h(csrf_token()) ?>">
+  <button class="face-submit" id="practiceSubmit" type="button">
+    Iniciar sesión <i class="bi bi-arrow-right"></i>
+  </button>
+  <p id="practiceMessage" class="practice-message" role="status" aria-live="polite" hidden></p>
+</form>
+<details class="mobile-help">
   <summary>¿Cómo verifico este sitio?</summary>
   <p>Revisa la dirección en tu navegador. El dominio de esta práctica es <strong><?= h(parse_url(SIMULATOR_PUBLIC_URL, PHP_URL_HOST)) ?></strong>.</p>
 </details>

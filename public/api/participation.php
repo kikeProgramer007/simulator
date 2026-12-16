@@ -1,15 +1,42 @@
 <?php
 require_once dirname(__DIR__, 2) . '/includes/bootstrap.php';
 header('Content-Type: application/json; charset=utf-8');
-if (empty($_SESSION['consent'])) { http_response_code(403); echo json_encode(['ok'=>false,'error'=>'Consentimiento requerido']); exit; }
-$activity = (string)($_GET['activity'] ?? '');
-$allowed = ['face'=>'Inicio de sesión de práctica','forms'=>'Formulario laboral'];
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($allowed[$activity]) || !verify_csrf()) { http_response_code(400); echo json_encode(['ok'=>false]); exit; }
-if ($activity === 'face' && (array_diff_key($_POST, ['csrf'=>true]) || $_FILES)) {
-    http_response_code(400);
+
+// 3. Valida la solicitud en el servidor, incluso si se modifica el JavaScript.
+function reject_request(int $status): void
+{
+    http_response_code($status);
     echo json_encode(['ok'=>false]);
     exit;
 }
+
+if (empty($_SESSION['consent'])) reject_request(403);
+$activity = $_GET['activity'] ?? '';
+if ($_SERVER['REQUEST_METHOD'] !== 'POST'
+    || !in_array($activity, ['face', 'forms'], true)
+    || !is_string($_POST['csrf'] ?? null)
+    || !verify_csrf()) {
+    reject_request(400);
+}
+if ($activity === 'face' && (array_keys($_POST) !== ['csrf'] || $_FILES)) {
+    reject_request(400);
+}
+
+// 4. Ejemplo autocontenido. La clave se genera aquí y nunca sale de la función.
+function practice_hash(): string
+{
+    $example = bin2hex(random_bytes(16));
+    $hash = password_hash($example, PASSWORD_DEFAULT);
+
+    // El hash incorpora la sal. Verificamos una coincidencia y un rechazo.
+    $matches = password_verify($example, $hash);
+    $wrongMatches = password_verify('otra-clave-de-ejemplo', $hash);
+    if (!$matches || $wrongMatches) {
+        throw new RuntimeException('Error en la demostración de hash');
+    }
+    return $hash;
+}
+
 if ($activity === 'forms' && !empty($_SESSION['already_submitted'][$activity])) { header('Location: ../revelacion.php?submitted=1'); exit; }
 $categories = [];
 if ($activity === 'forms') {
@@ -31,14 +58,14 @@ $record = static function(string $file, callable $mutator): bool {
 $event=['activity'=>$activity,'categories'=>$categories,'at'=>$now,'status'=>'Completada'];
 if ($activity === 'face') {
     $event['demoAlias'] = practice_alias();
+    // Calculamos antes del bloqueo de escritura para no detener a otros participantes.
+    $event['demoHash'] = $_SESSION['practice_hash'] ??= practice_hash();
 }
 if (!$record('actividades.json', static function(array $data) use ($event) {
     if (isset($event['demoAlias'])) {
         foreach ($data as $previous) {
             if (($previous['demoAlias'] ?? null) === $event['demoAlias']) return $data;
         }
-        // El secreto de demostración nace aquí y se descarta inmediatamente.
-        $event['demoHash'] = password_hash(bin2hex(random_bytes(16)), PASSWORD_DEFAULT);
     }
     $data[] = $event;
     return $data;

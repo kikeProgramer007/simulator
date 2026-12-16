@@ -54,6 +54,20 @@ if (form) {
     }
   });
 }
+
+// 2. Inspecciona la petición en Red → participation.php.
+// El token CSRF vincula la petición con la sesión. La práctica no autentica al visitante.
+async function registrarPractica() {
+  const token = document.querySelector('#csrfToken').value;
+  const response = await fetch('api/participation.php?activity=face', {
+    method: 'POST',
+    body: new URLSearchParams({csrf: token})
+  });
+  if (!response.ok) throw new Error('Petición rechazada');
+  const result = await response.json();
+  if (result.ok !== true) throw new Error('Registro sin confirmar');
+}
+
 const practiceSubmit = document.querySelector('#practiceSubmit');
 if (practiceSubmit) practiceSubmit.addEventListener('click', async () => {
   const message = document.querySelector('#practiceMessage');
@@ -61,9 +75,7 @@ if (practiceSubmit) practiceSubmit.addEventListener('click', async () => {
   message.hidden = false;
   message.textContent = 'Registrando participación…';
   try {
-    const body = new URLSearchParams({csrf:document.querySelector('#csrfToken').value});
-    const response = await fetch('api/participation.php?activity=face', {method:'POST', body});
-    if (!response.ok) throw new Error();
+    await registrarPractica();
     message.textContent = 'Práctica completada. No se inició ninguna sesión real.';
   } catch {
     message.textContent = 'No se pudo registrar la participación. Vuelve a intentarlo.';
