@@ -31,10 +31,11 @@ Antes de publicar el sitio, genera una contraseña nueva y su hash en un entorno
 
 - La sesión de navegador conserva consentimiento y un identificador aleatorio temporal. El JSON de participantes guarda este identificador junto a la primera y última actividad, sin IP, agente de usuario ni otros datos del dispositivo.
 - `actividades.json` solo recibe `face` o `forms`, categorías con nombres de campo permitidos, hora local y estado. No guarda los valores ficticios, contraseña ni credenciales.
+- En la práctica social los campos son editables solo en el navegador. Al simular se limpian y el navegador envía exclusivamente el token CSRF y la etiqueta de actividad. No se transmiten texto, usuario, correo ni contraseña.
 - El acceso administrativo y sus endpoints requieren sesión PHP y aceptación previa de términos. Las operaciones de panel también requieren token CSRF.
 - El endpoint público `api/reveal_state.php` divulga únicamente si se activó la revelación para que los celulares consulten el estado. Los otros datos permanecen protegidos.
 - Los archivos pueden eliminarse al terminar la capacitación. El botón Limpiar registros elimina actividades y participantes, y reinicia el estado de revelación.
-- El código QR se presenta en una página protegida. Para evitar dependencias de terceros en generación QR, se solicita al navegador una imagen remota al abrir dicha pantalla. No se envían datos del participante.
+- El código QR se genera localmente en el navegador desde el dominio público configurado.
 - Bootstrap, iconos y SweetAlert2 se cargan desde CDN, como pide el diseño basado en esos paquetes. La fotografía es un SVG local, sin solicitudes de imagen externas.
 
 ## Verificación
