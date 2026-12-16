@@ -31,7 +31,7 @@ Antes de publicar el sitio, genera una contraseña nueva y su hash en un entorno
 
 - La sesión de navegador conserva consentimiento y un identificador aleatorio temporal. El JSON de participantes guarda este identificador junto a la primera y última actividad, sin IP, agente de usuario ni otros datos del dispositivo.
 - `actividades.json` solo recibe `face` o `forms`, categorías con nombres de campo permitidos, hora local y estado. No guarda los valores escritos, contraseña ni credenciales.
-- En las prácticas, los campos editables se procesan solo en el navegador. Al simular se vacían y se envían exclusivamente el token CSRF, la actividad y los nombres de las categorías completadas. Los valores escritos no se transmiten ni almacenan.
+- En la práctica social se muestran ejemplos de solo lectura. En el formulario laboral, los campos editables se procesan solo en el navegador. Al simular se vacían y se envían exclusivamente el token CSRF, la actividad y los nombres de las categorías completadas. Los valores escritos no se transmiten ni almacenan.
 - El acceso administrativo y sus endpoints requieren sesión PHP y aceptación previa de términos. Las operaciones de panel también requieren token CSRF.
 - El endpoint público `api/reveal_state.php` divulga únicamente si se activó la revelación para que los celulares consulten el estado. Los otros datos permanecen protegidos.
 - Los archivos pueden eliminarse al terminar la capacitación. El botón Limpiar registros elimina actividades y participantes, y reinicia el estado de revelación.
@@ -41,3 +41,9 @@ Antes de publicar el sitio, genera una contraseña nueva y su hash en un entorno
 ## Verificación
 
 Comprueba la sintaxis de PHP con `find public includes -name '*.php' -print0 | xargs -0 -n1 php -l`. Prueba consentimiento, acceso directo a `face.php` y `forms.php`, selección de categorías, login administrativo, tabla, filtros, limpieza y revelación en un segundo navegador. Los endpoints aceptan solo POST CSRF para registrar actividad.
+
+## Identidad de la práctica social
+
+En config.php, PRACTICE_NAME define el nombre que usan los títulos predeterminados. PRACTICE_HEADING y PRACTICE_TAB permiten personalizarlos. PRACTICE_COLOR acepta un color hexadecimal de seis dígitos con buen contraste sobre blanco. PRACTICE_LOGO indica el nombre de una imagen cuadrada de tu organización en public/assets/img/ (SVG, PNG, JPG o WebP). Usa letras sin acentos, números, guiones o guiones bajos en el nombre. Ambos QR comparten esa imagen. Comprueba la lectura al sustituirla.
+
+Si el servidor tiene un hash administrativo propio en config.php, conserva ese valor y añade los cinco ajustes de identidad sin publicar tu configuración privada.

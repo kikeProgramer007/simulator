@@ -83,6 +83,18 @@ function verify_csrf(): bool
 {
     return isset($_POST['csrf'], $_SESSION['csrf']) && hash_equals($_SESSION['csrf'], (string)$_POST['csrf']);
 }
+function practice_theme(): string
+{
+    $dir = dirname(__DIR__) . '/public/assets/img/';
+    $file = PRACTICE_LOGO;
+    if (!preg_match('/^[a-z0-9_-]+\.(svg|png|webp|jpe?g)$/iD', $file) || !is_file($dir . $file)) {
+        $file = 'conecta.svg';
+    }
+    $color = preg_match('/^#[0-9a-f]{6}$/iD', PRACTICE_COLOR) ? PRACTICE_COLOR : '#0766d8';
+    $url = '/assets/img/' . $file . '?v=' . filemtime($dir . $file);
+    return '<style>:root{--conecta-logo:url("' . $url . '");--practice-color:' . $color . '}</style>';
+}
+
 function public_page_start(string $title, string $extraClass = ''): void
 {
     $page = ['/index.php'=>'home', '/face.php'=>'face', '/forms.php'=>'forms'][$_SERVER['SCRIPT_NAME']] ?? null;
@@ -92,7 +104,7 @@ function public_page_start(string $title, string $extraClass = ''): void
     $safeTitle = h($title);
     $scriptName = (string)($_SERVER['SCRIPT_NAME'] ?? '');
     $base = (str_contains($scriptName, '/admin/') || str_contains($scriptName, '/api/')) ? '../' : '';
-    echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071526"><title>' . $safeTitle . '</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"><link href="' . $base . 'assets/css/app.css?v=visits2" rel="stylesheet"></head><body class="' . h($extraClass) . '">';
+    echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071526"><title>' . $safeTitle . '</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"><link href="' . $base . 'assets/css/app.css?v=brand1" rel="stylesheet">' . practice_theme() . '</head><body class="' . h($extraClass) . '">';
 }
 function public_page_end(): void
 {
@@ -105,6 +117,6 @@ function public_page_end(): void
         in_array($scriptName, ['/index.php','/face.php','/forms.php'], true)) {
         echo '<input type="hidden" id="visitToken" value="'.h(csrf_token()).'">';
     }
-    echo '<div class="edu-tag"><i class="bi bi-shield-check"></i> SIMULACIÓN EDUCATIVA</div><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script><script src="' . $base . 'assets/js/app.js?v=visits2"></script>' . $script . '</body></html>';
+    echo '<div class="edu-tag"><i class="bi bi-shield-check"></i> SIMULACIÓN EDUCATIVA</div><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script><script src="' . $base . 'assets/js/app.js?v=brand1"></script>' . $script . '</body></html>';
 }
 ensure_storage();

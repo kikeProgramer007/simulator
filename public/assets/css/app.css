@@ -81,7 +81,7 @@
  .site-qr+.face-story{display:none}
 }
 
-:root{--conecta-logo:url("../img/conecta.svg")}
+
 .conecta-logo,.branded-qr::after{display:block;background:var(--conecta-logo) center/contain no-repeat}
 .face-logo .conecta-logo{width:32px;height:32px;margin-right:9px}
 .fake-brand .conecta-logo{width:42px;height:42px;margin:auto}
@@ -107,3 +107,30 @@
 .visit-charts progress{width:100%;height:10px;accent-color:#70e4b7}
 .visit-charts strong{min-width:2ch;text-align:right;color:#fff}
 @media(max-width:680px){.visit-charts{grid-template-columns:minmax(0,1fr)}}
+
+.mobile-help{display:none}
+@media(max-width:760px){
+ .face-page .face-photo,.face-page .input-notice,.face-page .subtle-note,
+ .face-page .readonly-field,.face-page .face-submit i,.face-page .back-home i{display:none}
+ .face-page .face-form-side{display:grid;place-items:center;grid-template-columns:minmax(0,1fr);min-height:100vh;min-height:100svh;padding:40px clamp(18px,7vw,48px) max(56px,env(safe-area-inset-bottom))}
+ .face-page .face-form{width:min(100%,422px);margin:0}
+ .face-page .fake-brand{margin-bottom:22px}
+ .face-page .fake-brand .conecta-logo{width:38px;height:38px}
+ .face-page .fake-brand h2{font:700 17px/1.4 system-ui,sans-serif;margin:14px 0 6px;color:#101928}
+ .face-page .fake-brand p{font-size:13px;color:#52647a}
+ .face-page .face-submit,.face-page .back-home{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;border-radius:30px;font:600 15px/1.3 system-ui,sans-serif}
+ .face-page .face-submit{margin-top:22px;background:#0766d8}
+ .mobile-help{display:block;text-align:center;margin-top:10px;font-size:14px}
+ .mobile-help summary{list-style:none;padding:13px 0;color:#15263a;cursor:pointer}
+ .mobile-help summary::-webkit-details-marker{display:none}
+ .mobile-help p{padding:12px;background:#eff6ff;border-radius:12px;overflow-wrap:anywhere;color:#344b67}
+ .face-page .back-home{margin-top:clamp(24px,6svh,52px);border:1px solid #0766d8;color:#075dc1}
+ .face-page .practice-message{font-size:14px}
+}
+
+.practice-example{display:grid;gap:12px}
+.example-line{border:1px solid #c9d1da;border-radius:15px;padding:15px;font:16px/1.4 system-ui,sans-serif;overflow-wrap:anywhere;color:#4b5e74}
+.face-page .face-submit{background:var(--practice-color);margin-top:22px}
+.face-page .back-home{border-color:var(--practice-color);color:var(--practice-color)}
+.face-page .face-logo,.face-page .fake-brand h2{overflow-wrap:anywhere}
+.face-page .fake-brand p{font-size:14px;color:#475873}
