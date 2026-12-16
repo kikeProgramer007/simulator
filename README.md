@@ -30,8 +30,8 @@ Antes de publicar el sitio, genera una contraseña nueva y su hash en un entorno
 ## Privacidad y operación
 
 - La sesión de navegador conserva consentimiento y un identificador aleatorio temporal. El JSON de participantes guarda este identificador junto a la primera y última actividad, sin IP, agente de usuario ni otros datos del dispositivo.
-- `actividades.json` solo recibe `face` o `forms`, categorías con nombres de campo permitidos, hora local y estado. No guarda los valores ficticios, contraseña ni credenciales.
-- En la práctica social los campos son editables solo en el navegador. Al simular se limpian y el navegador envía exclusivamente el token CSRF y la etiqueta de actividad. No se transmiten texto, usuario, correo ni contraseña.
+- `actividades.json` solo recibe `face` o `forms`, categorías con nombres de campo permitidos, hora local y estado. No guarda los valores escritos, contraseña ni credenciales.
+- En las prácticas, los campos editables se procesan solo en el navegador. Al simular se vacían y se envían exclusivamente el token CSRF, la actividad y los nombres de las categorías completadas. Los valores escritos no se transmiten ni almacenan.
 - El acceso administrativo y sus endpoints requieren sesión PHP y aceptación previa de términos. Las operaciones de panel también requieren token CSRF.
 - El endpoint público `api/reveal_state.php` divulga únicamente si se activó la revelación para que los celulares consulten el estado. Los otros datos permanecen protegidos.
 - Los archivos pueden eliminarse al terminar la capacitación. El botón Limpiar registros elimina actividades y participantes, y reinicia el estado de revelación.
